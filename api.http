@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:5000/api/v1
+@token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjM4MTFiMDdmMjhiODQxZjRiNDllNDgyNTg1ZmQ2NmQ1NWUzOGRiNWQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiTXJlZHVsIHNhaGEiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkpJQndVZmdLcEJPQjNLWERuUTRHLWI1Q0hLb0VqQVh2X0F5X0g0cldDeTMtM3ZTRT1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS90ZXh0cmFjay1jMGVjMSIsImF1ZCI6InRleHRyYWNrLWMwZWMxIiwiYXV0aF90aW1lIjoxNzY1ODE0NDg5LCJ1c2VyX2lkIjoiTFpLeDUyM2FGQ09VVzRtY2pmVm9KYkxxcnpFMiIsInN1YiI6IkxaS3g1MjNhRkNPVVc0bWNqZlZvSmJMcXJ6RTIiLCJpYXQiOjE3NjU4MTQ0ODksImV4cCI6MTc2NTgxODA4OSwiZW1haWwiOiJtcmVkdWxzYWhhMTAwMEBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjEwMTQxODM5Mzg0NDIyNDE4OTU1NyJdLCJlbWFpbCI6WyJtcmVkdWxzYWhhMTAwMEBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.jTKAKqJJp7RfrdC-6Fm0fxKcdPG9eVgOI5kEeDBT8H4j7IeSiPD9GvjOmasUqK5VWYfMjnUzbzZO5c2WLGo0EY2b1x_Zf9P8nu5b0vnEr2iToHevdg6swghpwj8KG6VjTD_ml-n44RiBqcwi26IwC-jci9F-Tp6pojY3ESr9KOgJkf2_WA0r4bwFSdbfO_9n6hs6mlRh6R75P3gcvVduGPWLqExWv07-pbp0iW47D5jZ3CEwtD0roi7V8RxJ_VyrUHgv5VK0fbs3vyC96rO-7AWclQP8NZy52kUYr1fT-b6Kt0c8IIjmcwYCWuglMA_e6SGqYEq45fSiXpBVqgXyTg
+@productId = PRODUCT_ID
+@orderId = ORDER_ID
+@userId = USER_ID
+
+############
+### USER API
+############
+
+### Save USER
+
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@gmail.com",
+  "photoURL": "https://i.ibb.co/photo.png",
+  "role": "buyer",
+  "status": "pending"
+}
+
+### GET-ALL-USERS
+
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+###Update User Role / Status (Admin)
+
+PATCH {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "role": "manager",
+  "status": "approved"
+}
+
