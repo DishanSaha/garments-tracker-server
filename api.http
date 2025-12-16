@@ -14,8 +14,8 @@ POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
-  "name": "John Doe",
-  "email": "john@gmail.com",
+  "name": "John Do",
+  "email": "john11@gmail.com",
   "photoURL": "https://i.ibb.co/photo.png",
   "role": "buyer",
   "status": "pending"
@@ -33,7 +33,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "role": "manager",
-  "status": "approved"
+  "role": "buyer",
+  "status": "pending"
 }
 
